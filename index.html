@@ -1064,7 +1064,7 @@
 
 <section id="prices" style="max-width:900px;margin:40px auto;padding:0 16px;font-family:'Hind Siliguri',sans-serif">
 <h2 style="text-align:center">সার্ভিস ও রেট</h2>
-<table style="width:100%;border-collapse:collapse;background:#fff">
+<table id="rates-table" style="width:100%;border-collapse:collapse;background:#fff">
 <tr style="background:#0b6e4f;color:#fff"><th style="padding:10px;text-align:left">সার্ভিস</th><th style="padding:10px;text-align:left">রেট (রিয়াল)</th><th style="padding:10px;text-align:left">সময়</th></tr>
 <tr><td style="padding:10px;border-bottom:1px solid #ddd">ইকামা নম্বর</td><td style="padding:10px;border-bottom:1px solid #ddd">100</td><td style="padding:10px;border-bottom:1px solid #ddd">2 দিন</td></tr>
 <tr><td style="padding:10px;border-bottom:1px solid #ddd">কফিল নম্বর</td><td style="padding:10px;border-bottom:1px solid #ddd">100</td><td style="padding:10px;border-bottom:1px solid #ddd">2 দিন</td></tr>
@@ -1077,5 +1077,25 @@
 </table>
 <p style="text-align:center">অন্যান্য সার্ভিসের রেট জানতে কল করুন: <a href="tel:+8801768363371">imo +880 1768-363371</a> · ইমেইল: <a href="mailto:mahadicomputer2020@gmail.com">mahadicomputer2020@gmail.com</a></p>
 </section>
+<script>
+// Mahadi Computer rates: Google Sheet (private) -> Apps Script Web App -> this table.
+// Paste the Apps Script Web app URL between the quotes below.
+var RATES_URL = "";
+if (RATES_URL) {
+  fetch(RATES_URL).then(function(r){return r.json();}).then(function(rows){
+    var table = document.getElementById('rates-table');
+    if (!table || !rows || rows.length < 2) return;
+    var html = '<tr style="background:#0b6e4f;color:#fff">' +
+      rows[0].map(function(h){return '<th style="padding:10px;text-align:left">'+h+'</th>';}).join('') + '</tr>';
+    for (var i=1;i<rows.length;i++){
+      if (!rows[i][0]) continue;
+      html += '<tr>' + rows[i].map(function(c){
+        return '<td style="padding:10px;border-bottom:1px solid #ddd">'+c+'</td>';
+      }).join('') + '</tr>';
+    }
+    table.innerHTML = html;
+  }).catch(function(){});
+}
+</script>
 </body>
 </html>
